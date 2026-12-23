@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Subasta al Revés — Dinero Mental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1B2A;--surface:#14263B;--surface-light:#1B334D;--bone:#F5F0E8;--muted:rgba(245,240,232,.72);--amber:#F5A623;--amber-soft:rgba(245,166,35,.14);--red:#E8001D;--red-soft:rgba(232,0,29,.14);--border:rgba(245,240,232,.14);--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Rubik',system-ui,sans-serif;background:radial-gradient(circle at 50% 0%,#17304A 0%,var(--bg) 62%);color:var(--bone);min-height:100vh;line-height:1.45;padding:20px 14px 48px}
+.container{max-width:720px;margin:0 auto}header{text-align:center;margin-bottom:24px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.lens{width:14px;height:10px;border:2.5px solid var(--red);border-radius:3px;display:inline-block}.bridge{width:4px;height:2.5px;background:var(--red);display:inline-block}
+h1{font-size:clamp(1.75rem,5vw,2.3rem);font-weight:800;margin-bottom:8px}.subtitle{color:var(--muted);max-width:540px;margin:0 auto}
+.badge{display:inline-block;margin-top:12px;font-size:.75rem;color:var(--muted);background:rgba(245,240,232,.06);border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.savings-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+label{font-weight:700}.hint{font-size:.82rem;color:var(--muted)}
+.input-wrap{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;min-width:150px}
+.input-wrap input{width:100%;background:transparent;border:none;outline:none;color:var(--amber);font-family:inherit;font-size:1.25rem;font-weight:700;text-align:right}
+.unit{color:var(--muted);font-weight:600;margin-left:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}@media(max-width:560px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;text-align:center}
+.kpi.highlight{border-color:var(--amber);background:linear-gradient(180deg,var(--amber-soft),var(--surface))}
+.kpi-title{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi-value{font-size:1.55rem;font-weight:800;line-height:1.15}.highlight .kpi-value{color:var(--amber)}.kpi-sub{font-size:.8rem;color:var(--muted)}
+.bar-labels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.bar-track{position:relative;height:16px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar-base{position:absolute;left:0;top:0;bottom:0;background:rgba(245,240,232,.35);transition:width .25s}
+.bar-gain{position:absolute;top:0;bottom:0;background:var(--amber);transition:left .25s,width .25s}
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:inherit;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer}
+.expense-list{display:flex;flex-direction:column;gap:10px}
+.expense-item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;background:var(--surface-light);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.expense-item.dropped{background:rgba(13,27,42,.55);border-color:rgba(232,0,29,.38)}
+.dropped .expense-name{text-decoration:line-through;color:var(--muted)}
+.expense-name{font-weight:600}.expense-amount{font-size:.84rem;color:var(--amber);font-weight:600}.dropped .expense-amount{color:var(--muted)}
+.toggle-btn{font-family:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:8px;border:1.5px solid var(--amber);background:var(--amber-soft);color:var(--amber);cursor:pointer;white-space:nowrap}
+.toggle-btn.keep{border-color:var(--red);background:var(--red-soft);color:var(--bone)}
+.del-btn{background:transparent;border:none;color:var(--muted);font-size:1.15rem;cursor:pointer;padding:4px 6px}
+@media(max-width:520px){.expense-item{grid-template-columns:1fr auto}}
+.add-form{display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+@media(max-width:520px){.add-form{grid-template-columns:1fr 1fr}.add-form button{grid-column:1/-1}}
+.add-form input{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--bone);font-family:inherit;outline:none}
+.btn-primary{background:var(--amber);color:var(--bg);border:none;border-radius:9px;font-family:inherit;font-weight:700;padding:10px 16px;cursor:pointer;white-space:nowrap}
+.summary-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.summary-text{color:var(--muted);max-width:480px}.summary-text strong{color:var(--bone)}
+footer{text-align:center;margin-top:22px;font-size:.8rem;color:var(--muted)}footer a{color:var(--amber);text-decoration:none}
+</style></head><body><div class="container">
+<header><div class="brand"><span><span class="lens"></span><span class="bridge"></span><span class="lens"></span></span> Dinero Mental</div>
+<h1>La subasta al revés</h1>
+<p class="subtitle">No se trata de recortar por obligación: prueba a quitar gastos uno a uno y mira cuántos días reales de libertad compras.</p>
+<div class="badge">Sin registro · Tus cifras no salen de tu navegador</div></header>
+<section class="card"><div class="savings-row"><div><label for="savingsInput">Tus ahorros líquidos disponibles</label><div class="hint">Dinero real en cuenta o colchón de seguridad</div></div>
+<div class="input-wrap"><input id="savingsInput" type="number" min="0" step="100" value="6000"><span class="unit">€</span></div></div></section>
+<section class="kpi-grid" aria-live="polite">
+<div class="kpi"><div class="kpi-title">Gasto actual → suficiente</div><div class="kpi-value" id="kpiExpense"></div><div class="kpi-sub" id="kpiSaved"></div></div>
+<div class="kpi"><div class="kpi-title">Autonomía antes → ahora</div><div class="kpi-value" id="kpiMonths"></div><div class="kpi-sub" id="kpiDays"></div></div>
+<div class="kpi highlight"><div class="kpi-title">Tiempo extra comprado</div><div class="kpi-value" id="kpiGain"></div><div class="kpi-sub" id="kpiGainDays"></div></div></section>
+<section class="card"><div class="bar-labels"><span>Suelo de autonomía con tus ahorros actuales</span><strong id="barSummary"></strong></div>
+<div class="bar-track"><div class="bar-base" id="barBase"></div><div class="bar-gain" id="barGain"></div></div></section>
+<section class="card"><div class="section-head"><h2>Tus gastos mensuales (elige qué recuperas y qué sueltas)</h2><button class="btn-ghost" id="resetBtn" type="button">Restablecer ejemplo</button></div>
+<div class="expense-list" id="expenseList"></div>
+<form class="add-form" id="addForm"><input id="newName" placeholder="Añadir gasto (ej. Gimnasio, Streaming...)" required><input id="newAmount" type="number" min="1" placeholder="€/mes" required><button class="btn-primary" type="submit">Añadir</button></form></section>
+<section class="card"><div class="summary-box"><div class="summary-text" id="summaryText"></div><button class="btn-primary" id="copyBtn" type="button">Copiar resumen anónimo</button></div></section>
+<footer>Entiende tu mente. Mejora tu dinero. · Herramienta educativa de <strong>Dinero Mental</strong><br><a href="https://www.youtube.com/@dinero_mental">Ver el canal en YouTube</a></footer>
+</div><script>
+const DEFAULT_SAVINGS=6000;
+const DEFAULT_EXPENSES=[{id:1,name:'Vivienda y comunidad',amount:850,dropped:false},{id:2,name:'Comida y básicos',amount:400,dropped:false},{id:3,name:'Suministros y transporte',amount:250,dropped:false},{id:4,name:'Suscripciones y apps',amount:120,dropped:true},{id:5,name:'Cenas, ocio y salidas',amount:230,dropped:true},{id:6,name:'Compras y caprichos',amount:150,dropped:true}];
+let savings=DEFAULT_SAVINGS,expenses=DEFAULT_EXPENSES.map(e=>({...e})),nextId=7;
+const $=id=>document.getElementById(id);
+const fmtEur=n=>Math.round(n).toLocaleString('es-ES');
+const fmtNum=n=>n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function render(){
+ const total=expenses.reduce((s,e)=>s+e.amount,0),dropped=expenses.filter(e=>e.dropped).reduce((s,e)=>s+e.amount,0);
+ const sufficient=Math.max(0,total-dropped),count=expenses.filter(e=>e.dropped).length;
+ const before=total>0?savings/total:0,after=sufficient>0?savings/sufficient:0;
+ const diff=Math.max(0,after-before),daysBefore=Math.round(before*30),daysAfter=Math.round(after*30),diffDays=Math.max(0,daysAfter-daysBefore);
+ $('kpiExpense').textContent=`${fmtEur(total)} → ${fmtEur(sufficient)} €`;
+ $('kpiSaved').textContent=`${fmtEur(dropped)} €/mes liberados`;
+ if(savings===0){$('kpiMonths').textContent='0,0 meses';$('kpiDays').textContent='Sin colchón todavía';$('kpiGain').textContent='+0 días';$('kpiGainDays').textContent='Cada euro liberado es el primero';$('barBase').style.width='0%';$('barGain').style.width='0%';$('barSummary').textContent='Empieza por el primer euro';}
+ else if(sufficient===0){$('kpiMonths').textContent=`${fmtNum(before)} → ∞`;$('kpiDays').textContent='Gasto marcado a cero';$('kpiGain').textContent='∞';$('kpiGainDays').textContent='Nadie vive así: recupera lo imprescindible';$('barBase').style.width='0%';$('barGain').style.left='0%';$('barGain').style.width='100%';$('barSummary').textContent='Recupera lo imprescindible';}
+ else{$('kpiMonths').textContent=`${fmtNum(before)} → ${fmtNum(after)} meses`;$('kpiDays').textContent=`${daysBefore} → ${daysAfter} días de colchón`;
+ $('kpiGain').textContent=`+${fmtNum(diff)} ${diff>=1.95||diff===0?'meses':'mes'}`;$('kpiGainDays').textContent=`+${diffDays} días extra de libertad`;
+ const scale=Math.max(after*1.15,6),base=Math.min(100,before/scale*100),gain=Math.min(100-base,diff/scale*100);
+ $('barBase').style.width=base+'%';$('barGain').style.left=base+'%';$('barGain').style.width=gain+'%';
+ $('barSummary').textContent=`De ${fmtNum(before)} a ${fmtNum(after)} meses`;}
+ const pct=total>0?Math.round(dropped/total*100):0;
+ $('summaryText').innerHTML=count>0?`Al probar sin <strong>${count} ${count===1?'gasto':'gastos'}</strong> (${pct}% del total), liberas <strong>${fmtEur(dropped)} €/mes</strong> y ganas <strong>+${diffDays} días</strong> de colchón.`:`Pulsa <strong>«Probar sin él»</strong> en cualquier gasto para comprobar cuánto tiempo extra compras.`;
+ const list=$('expenseList');list.innerHTML='';
+ expenses.forEach(item=>{const row=document.createElement('div');row.className='expense-item'+(item.dropped?' dropped':'');
+ row.innerHTML=`<div><div class="expense-name">${esc(item.name)}</div><div class="expense-amount">${fmtEur(item.amount)} €/mes</div></div>`;
+ const t=document.createElement('button');t.type='button';t.className='toggle-btn'+(item.dropped?'':' keep');t.textContent=item.dropped?'Lo recupero':'Probar sin él';
+ t.onclick=()=>{item.dropped=!item.dropped;render()};
+ const d=document.createElement('button');d.type='button';d.className='del-btn';d.textContent='×';d.setAttribute('aria-label','Eliminar '+item.name);
+ d.onclick=()=>{expenses=expenses.filter(e=>e.id!==item.id);render()};
+ row.append(t,d);list.appendChild(row)});}
+$('savingsInput').addEventListener('input',e=>{const v=parseFloat(e.target.value);savings=isNaN(v)||v<0?0:v;render()});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const name=$('newName').value.trim(),amount=parseFloat($('newAmount').value);
+ if(!name||isNaN(amount)||amount<=0)return;expenses.push({id:nextId++,name,amount,dropped:false});$('newName').value='';$('newAmount').value='';render()});
+$('resetBtn').onclick=()=>{savings=DEFAULT_SAVINGS;$('savingsInput').value=DEFAULT_SAVINGS;expenses=DEFAULT_EXPENSES.map(e=>({...e}));render()};
+$('copyBtn').onclick=async()=>{const total=expenses.reduce((s,e)=>s+e.amount,0),dropped=expenses.filter(e=>e.dropped).reduce((s,e)=>s+e.amount,0);
+ const sufficient=Math.max(0,total-dropped),pct=total>0?Math.round(dropped/total*100):0;
+ const before=total>0?savings/total:0,after=sufficient>0?savings/sufficient:0;
+ const diffDays=sufficient>0?Math.max(0,Math.round(after*30)-Math.round(before*30)):0;
+ const text=`Hice «La subasta al revés» de Dinero Mental: reduciendo un ${pct}% de gastos mensuales he pasado de ${fmtNum(before)} a ${fmtNum(after)} meses de colchón (+${diffDays} días extra de libertad).`;
+ try{await navigator.clipboard.writeText(text);const b=$('copyBtn'),p=b.textContent;b.textContent='¡Copiado!';setTimeout(()=>b.textContent=p,1600)}
+ catch{prompt('Copia tu resumen:',text)}};
+render();
+</script></body></html>
